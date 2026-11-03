@@ -1,0 +1,2 @@
+import fs from 'node:fs/promises';import {run} from './engine.mjs';import {sample} from './example.mjs';
+try{const file=process.argv[2];if(!file)throw Error('Supply a reviewed JSON job or --example');let job=sample;if(file!=='--example'){if((await fs.stat(file)).size>100000)throw Error('Job too large');const b=await fs.readFile(file);if(b.length>100000)throw Error('Job too large');job=JSON.parse(b);}console.log(JSON.stringify(await run(job),null,2));}catch(e){console.error(e.message);process.exitCode=1;}

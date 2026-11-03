@@ -1,0 +1,40 @@
+{
+  "id": "ROLE-CP12",
+  "name": "Circuit Critic",
+  "newIdentity": "CANDIDATE_ONLY_NOT_CREATED",
+  "assignment": "Independent causal-testing specialization under existing University/Aegis review boundaries",
+  "candidates": [
+    "CP-018",
+    "CP-013",
+    "CP-015"
+  ],
+  "input": "A source-bound decision trace and an isolated resettable fixture",
+  "output": "Intervention/ablation results identifying causal, redundant, inert or unresolved paths",
+  "veto": "No live monitor removal, system tampering or self-grading.",
+  "whySeparate": "Tests whether an organ changes behavior, a different question from code style, identity or artifact integrity.",
+  "version": "0.1.0",
+  "roleBriefVersion": "0.2.0",
+  "productId": "CP-PRODUCT-012",
+  "publicName": "CP SignalCheck",
+  "publicDescription": "Compare controlled interventions to see what changes results.",
+  "internalName": "Circuit Critic",
+  "stage": "IMPLEMENTED_OFFLINE_KERNEL",
+  "runtime": "DETERMINISTIC_OFFLINE_WORKER",
+  "modes": [
+    "internal",
+    "standalone",
+    "hybrid"
+  ],
+  "repository": "https://github.com/BrandonDucar/cp-circuit-critic",
+  "repositoryState": "LOCAL_SOURCE_REMOTE_RELEASE_PENDING",
+  "active": false,
+  "modelBrain": null,
+  "authorityGranted": false,
+  "appBindings": "Derived from the CP capability homes; design mapping, not live routing.",
+  "contract": {
+    "schema": "cp.product-job.v1",
+    "version": "0.1.0",
+    "source": "BrandonDucar/ecosystem-bro/product-contract.mjs",
+    "sha256": "47792f2aec87c93898e816284d1aaea4cf79a59df9820163d841a0df00d7715a"
+  }
+}

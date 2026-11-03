@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {run} from './engine.mjs';import {sample} from './example.mjs';
+const copy=()=>structuredClone(sample);
+test('classifies a matched ablation without claiming causality',async()=>{const r=await run(copy());assert.equal(r.result.comparisons[0].classification,'INTERVENTION_HARMS');assert.equal(r.result.causalClaim,'NOT_ESTABLISHED_BY_SUPPLIED_RECORDS');assert.equal(r.externalEffects,0);});
+test('lower-is-better reverses interpretation',async()=>{const j=copy();j.task.direction='lower';assert.equal((await run(j)).result.comparisons[0].classification,'INTERVENTION_IMPROVES');});
+test('no difference is not proof of dead wiring',async()=>{const j=copy();j.task.variants[0].rows=structuredClone(j.task.baseline);const r=await run(j);assert.equal(r.result.comparisons[0].classification,'NO_MATERIAL_DIFFERENCE_OBSERVED');assert.match(r.result.warning,/dead-code/);});
+test('rejects unmatched budget',()=>{const j=copy();j.task.variants[0].rows[0].budget++;assert.throws(()=>run(j),/budget/);});
+test('rejects unmatched context',()=>{const j=copy();j.task.variants[0].rows[0].contextDigest='b'.repeat(64);assert.throws(()=>run(j),/context/);});
+test('rejects incomplete cases',()=>{const j=copy();j.task.variants[0].rows.pop();assert.throws(()=>run(j),/Incomplete/);});
+test('rejects duplicate cases and components',()=>{const j=copy();j.task.variants[0].rows[1].caseId='caseA';assert.throws(()=>run(j),/Duplicate/);const k=copy();k.task.variants.push(structuredClone(k.task.variants[0]));assert.throws(()=>run(k),/Duplicate/);});
+test('rejects live-control requests',()=>{const j=copy();j.task.executeAblation=true;assert.throws(()=>run(j),/unsupported/);});
+test('rejects invalid threshold',()=>{const j=copy();j.task.minimumEffect=0;assert.throws(()=>run(j),/threshold/);});
+test('internal use preserves evidence and tenant',async()=>{const j=copy();j.mode='internal';const r=await run(j);assert.equal(r.evidenceClass,'SYNTHETIC');assert.equal(r.tenantId,'demo');assert.equal(r.authorityGranted,false);});
+test('deterministic and nonmutating',async()=>{const j=copy(),b=JSON.stringify(j);assert.deepEqual(await run(j),await run(j));assert.equal(JSON.stringify(j),b);});

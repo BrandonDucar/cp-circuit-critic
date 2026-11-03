@@ -1,0 +1,14 @@
+{
+  "name": "@dreamnet/cp-circuit-critic",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test engine.test.mjs",
+    "demo": "node cli.mjs --example"
+  }
+}
